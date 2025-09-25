@@ -1,0 +1,49 @@
+syxtax = "proto3"
+
+package user;
+
+
+message User {
+int32 id = 1
+string name = 2
+string email = 3
+}
+
+
+message CreateUserRequest{
+string name = 1
+string email = 2
+}
+
+message UpdateUserRequest {
+int32  id = 1
+string name = 2
+string email =  3 
+}
+
+message DeleteUserRequst {
+int32 id = 1
+}
+
+message UserResponse{
+bool success = 1
+User user = 2
+}
+
+message  UserListresponse {
+repered User users  = 1
+}
+
+message Empty {}
+
+
+service UserService {
+rpc CreateUser(CreateUserRequest) returns (UserResponse);
+rpc UpdateUser(UpdateUserRequest) returns (UserResponse);
+rpc DeleteUsr(DeleteUserRequst) returns (UserResponse);
+rpc GetUser(User) returns (UserResponse);
+rpc ListUsers(Empty) returns (UserListresponse);
+
+}
+
+
